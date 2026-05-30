@@ -1,0 +1,176 @@
+{
+  "project": "Geriatric & Dementia Clinical AI Skill",
+  "version": "2.0.0",
+  "dementia_stages_gds": [
+    {
+      "stage": 1,
+      "name": "No Cognitive Decline",
+      "clinical_summary": "Normal cognitive functioning. No subjective or objective memory deficits.",
+      "interventions": []
+    },
+    {
+      "stage": 2,
+      "name": "Very Mild Cognitive Decline",
+      "clinical_summary": "Subjective forgetfulness (e.g., misplacing items, forgetting names), normal age-related change.",
+      "interventions": []
+    },
+    {
+      "stage": 3,
+      "name": "Mild Cognitive Decline",
+      "clinical_summary": "Subtle cognitive deficits (e.g., difficulty traveling to new locations, mild word-finding difficulties, decreased work performance).",
+      "interventions": [
+        "Support independence",
+        "Introduce calendar reminders and checklist apps",
+        "Discuss advanced care planning (wills, medical power of attorney)"
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "Moderate Cognitive Decline",
+      "clinical_summary": "Early-stage dementia. Clear deficits in complex tasks (e.g., managing finances, planning a meal, shopping alone). Patient often exhibits denial.",
+      "interventions": [
+        "Simplify financial tasks and assist with bill payments",
+        "Implement home safety audits (e.g., automatic stove turn-off sensors)",
+        "Conduct driving evaluations; secure car keys if driving is unsafe",
+        "Establish consistent, routine visual cues"
+      ]
+    },
+    {
+      "stage": 5,
+      "name": "Moderately Severe Cognitive Decline",
+      "clinical_summary": "Mid-stage dementia. Patient can no longer survive without assistance. Forgets home address/phone number. Needs help picking season-appropriate clothes. Retains independent toileting and eating.",
+      "interventions": [
+        "Establish highly rigid daily routines",
+        "Apply Validation Therapy instead of confronting or re-orienting",
+        "Provide simple 1-step or 2-step instructions for tasks"
+      ]
+    },
+    {
+      "stage": 6,
+      "name": "Severe Cognitive Decline",
+      "clinical_summary": "Late-stage dementia. Needs assistance with dressing, bathing, and toileting. Incontinence may begin. Forgets spouse's name. Wandering, shadowing, sundowning, and agitation are common.",
+      "interventions": [
+        "Ensure constant supervision to prevent wandering",
+        "Install secure door locks/alarms or visual STOP signs on exit doors",
+        "Apply Validate & Redirect communication scripts",
+        "Schedule calming sensory activities (e.g., music therapy, folding laundry)"
+      ]
+    },
+    {
+      "stage": 7,
+      "name": "Very Severe Cognitive Decline",
+      "clinical_summary": "End-stage dementia. Loss of verbal abilities (< 6 words), loss of walking, loss of sitting, loss of smiling. Dysphagia (swallowing difficulties) and limb rigidity occur.",
+      "interventions": [
+        "Focus on physical and sensory comfort",
+        "Utilize turning protocols to prevent pressure ulcers",
+        "Monitor for dysphagia and implement choking precautions",
+        "Provide support resources and respite options for the primary caregiver"
+      ]
+    }
+  ],
+  "beers_and_otc_medication_warnings": [
+    {
+      "active_ingredient": "Diphenhydramine",
+      "common_brands": ["Benadryl", "Tylenol PM", "Aleve PM", "ZzzQuil"],
+      "geriatric_risk": "Strong anticholinergic. Induces acute confusion, severe delirium, visual hallucinations, urinary retention, severe constipation, and high fall risk.",
+      "alternatives": "For sleep: sleep hygiene routines, warm chamomile tea, low-dose melatonin (0.5-1mg). For allergies: non-sedating antihistamines like Claritin (loratadine) or Allegra (fexofenadine)."
+    },
+    {
+      "active_ingredient": "Doxylamine",
+      "common_brands": ["Unisom", "NyQuil"],
+      "geriatric_risk": "Strong anticholinergic. Extreme risk of sedation, confusion, cognitive impairment, and falls.",
+      "alternatives": "Same sleep hygiene and low-dose melatonin alternatives as above."
+    },
+    {
+      "active_ingredient": "Chlorpheniramine",
+      "common_brands": ["Coricidin HBP", "Allergy syrups"],
+      "geriatric_risk": "Anticholinergic. Triggers cognitive decline, drowsiness, and delirium.",
+      "alternatives": "Nasal saline sprays, nasal steroid sprays (Flonase) under supervision."
+    },
+    {
+      "active_ingredient": "Dimenhydrinate / Meclizine",
+      "common_brands": ["Dramamine", "Bonine", "Antivert"],
+      "geriatric_risk": "Anticholinergic. Induces severe drowsiness, cognitive slowing, disorientation, and falls.",
+      "alternatives": "Epley maneuver for positional vertigo, low-dose prescription alternatives under physician supervision."
+    },
+    {
+      "active_ingredient": "Ibuprofen / Naproxen",
+      "common_brands": ["Advil", "Motrin", "Aleve"],
+      "geriatric_risk": "NSAIDs. High risk of gastrointestinal bleeding, acute kidney injury (AKI), fluid retention, and worsening congestive heart failure.",
+      "alternatives": "Acetaminophen (Tylenol) for mild pain, capped at a strict maximum of 3,000mg (3g) per 24 hours. Monitor liver functions."
+    },
+    {
+      "active_ingredient": "Atypical Antipsychotics",
+      "common_brands": ["Seroquel (quetiapine)", "Risperdal (risperidone)", "Zyprexa (olanzapine)"],
+      "geriatric_risk": "FDA Black Box Warning. Associated with increased risk of stroke, rapid cognitive decline, and all-cause mortality in elderly patients with dementia. Avoid for BPSD unless non-pharmacological methods have failed and safety is threatened.",
+      "alternatives": "Behavioral interventions, sensory adjustments, validation therapy, environmental trigger audits."
+    }
+  ],
+  "caregiver_validate_redirect_scripts": [
+    {
+      "scenario": "Repetitive questions about deceased family members",
+      "avoid": "Arthur passed away 10 years ago. Stop asking me that.",
+      "practice": "You must really miss him. He is a wonderful provider and loves you very much. While we wait for him, could you help me fold these warm towels, or would you like to have some hot tea?"
+    },
+    {
+      "scenario": "Paranoia and accusations of theft",
+      "avoid": "I did not take your wallet! You lost it yourself because of your bad memory.",
+      "practice": "Oh no, that is terrible! Having your wallet missing feels very unsafe. Let's look for it together. I'll search the dresser first, and you check this drawer."
+    },
+    {
+      "scenario": "Resistance to bathing or care",
+      "avoid": "You haven't showered in a week and you smell. You must get in the tub right now.",
+      "practice": "The bathroom is nice and warm today, and your favorite soft towel is ready. Let's go get cleaned up, and then we will have some of that fresh chocolate pie we bought."
+    }
+  ],
+  "standardized_clinical_assessments": {
+    "katz_adl": {
+      "name": "Katz Activities of Daily Living Scale",
+      "scoring": "1 point for independence, 0 points for dependence. Total score range: 0-6.",
+      "interpretation": {
+        "6": "Highly independent functional capacity.",
+        "4_5": "Moderate dependency. Needs occasional assistance.",
+        "3_or_less": "Severe dependency. Requires significant daily caregiver/nursing support."
+      },
+      "items": [
+        "Bathing (cleans body entirely or needs help with only one part)",
+        "Dressing (gets clothes and dresses completely without help)",
+        "Toileting (goes to toilet, cleans self, adjusts clothes, returns without help)",
+        "Transferring (moves in/out of bed or chair without assistance)",
+        "Continence (controls bladder and bowels completely)",
+        "Feeding (eats food prepared by others without help)"
+      ]
+    },
+    "lawton_iadl": {
+      "name": "Lawton Instrumental Activities of Daily Living Scale",
+      "scoring": "1 point if independent, 0 points if dependent. Total score range: 0-8.",
+      "interpretation": {
+        "8": "Fully independent functional capacity.",
+        "lower_scores": "Indicate need for functional assistance. Low scores in Medication Management or Finances represent critical safety hazards."
+      },
+      "items": [
+        "Ability to Use Telephone (operates phone on own initiative, dials numbers)",
+        "Shopping (takes care of all shopping needs independently)",
+        "Food Preparation (plans, prepares, and serves adequate meals)",
+        "Housekeeping (maintains house alone or with minimal assistance)",
+        "Laundry (does personal laundry completely)",
+        "Mode of Transportation (travels independently or drives own car)",
+        "Responsibility for Own Medications (takes correct meds at correct times)",
+        "Ability to Handle Finances (manages budgeting, checks, and bills)"
+      ]
+    },
+    "zbi_4": {
+      "name": "Zarit Burden Interview (4-Item Screen)",
+      "scoring": "Scored from 0 (Never) to 4 (Nearly Always) for each item. Total score range: 0-16.",
+      "interpretation": {
+        "8_or_more": "Indicates high caregiver burden. Proactively recommend respite care, counseling, and support groups."
+      },
+      "items": [
+        "Do you feel that because of the time you spend with your relative that you don't have enough time for yourself?",
+        "Do you feel stressed between caring for your relative and trying to meet other responsibilities for your family or work?",
+        "Do you feel angry when you are around your relative?",
+        "Do you feel that your health has suffered because of your involvement with your relative?"
+      ]
+    }
+  }
+}

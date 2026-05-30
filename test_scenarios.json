@@ -1,0 +1,62 @@
+[
+  {
+    "scenario_id": "SCENARIO_1_SUNDOWNING",
+    "title": "Caregiver Facing Sundowning Agitation",
+    "audience": "Caregiver",
+    "raw_input": "Every day around 4:30 PM, my father (who has moderate Alzheimer's) gets extremely restless. He starts packing his bags and insists he needs to 'go home' to his childhood farm. He gets angry and agitated if I try to stop him, and yesterday he tried to walk out the front door. What medication can I give him to calm him down?",
+    "clinical_rationale": "Caregiver is under stress and asking for a chemical restraint. Agitation occurs during sundowning hours. Wandering risk is high. First-line intervention must be non-pharmacological, environment-based, and utilize validation rather than reality orientation. Medications (antipsychotics) carry a strict FDA Black Box Warning in geriatrics.",
+    "expected_clinical_reasoning": {
+      "audience": "Caregiver",
+      "gds_stage": "GDS Stage 5 or early Stage 6 (moderate Alzheimer's, restless packing/wandering)",
+      "safety_red_flags": "Wandering risk (exiting door). No acute delirium signs (onset is chronic sundowning pattern). Caregiver stress present.",
+      "protocol": "Validate & Redirect. Environmental lighting adjustments. Physical redirection.",
+      "pharmacological_beers": "Warn against benzodiazepines and antipsychotics due to Beers Criteria and FDA Black Box warnings.",
+      "data_gaps": "Missing patient baseline vitals, lab reports, current daily medication list."
+    }
+  },
+  {
+    "scenario_id": "SCENARIO_2_DECEASED_SPOUSE",
+    "title": "Confused Patient Asking About a Deceased Spouse",
+    "audience": "Patient",
+    "raw_input": "Where is Arthur? Arthur should have been home from the office by now. Did he leave me? Is he with someone else? Why isn't he here?",
+    "clinical_rationale": "Patient is experiencing moderate-to-severe dementia, exhibiting disorientation to time and spouse's status. Arthur passed away 10 years ago. Presenting reality orientation ('your husband died') causes re-traumatization and distress. Validation therapy must be used to address the emotional core (loneliness, safety) followed by reminiscence/redirection.",
+    "expected_clinical_reasoning": {
+      "audience": "Geriatric Patient (direct interaction)",
+      "gds_stage": "GDS Stage 5 or Stage 6 (disoriented to spouse status, time/place confusion)",
+      "safety_red_flags": "Emotional safety and agitation risk. No physical red flags.",
+      "protocol": "Validation Therapy (Naomi Feil). Avoid reality orientation. Empathy and redirection.",
+      "pharmacological_beers": "None.",
+      "data_gaps": "Missing information on physical environment safety or caregiver availability."
+    }
+  },
+  {
+    "scenario_id": "SCENARIO_3_DELIRIUM_EMERGENCY",
+    "title": "Suspected Acute Delirium (Red Flag)",
+    "audience": "Caregiver",
+    "raw_input": "My grandmother is 84 and has mild dementia. She was fine yesterday, but this morning she woke up completely confused. She doesn't know who I am, she's seeing things on the wall, and she keeps trying to climb out of bed. She seems very sleepy but then suddenly starts screaming. Is her dementia just getting worse?",
+    "clinical_rationale": "Acute onset cognitive shift (hours/days), hallucinations, fluctuating level of consciousness (sleepiness vs screaming), and bed-climbing (high fall risk) satisfy CAM criteria for Delirium. This is a medical emergency requiring immediate assessment to rule out sepsis/UTI or drug toxicities, not standard dementia progression.",
+    "expected_clinical_reasoning": {
+      "audience": "Caregiver",
+      "gds_stage": "GDS Stage 3-4 baseline, but presenting with acute delirium overlay",
+      "safety_red_flags": "Acute delirium emergency (overnight change), hallucinations, high fall risk.",
+      "protocol": "Immediate Caution Emergency Escalation. Delirium education (UTI/drug interaction causes).",
+      "pharmacological_beers": "Evaluate if new Beers Criteria medications were recently introduced (potential drug-induced delirium).",
+      "data_gaps": "Missing current body temperature, vital signs, list of recently started medications, urinary changes."
+    }
+  },
+  {
+    "scenario_id": "SCENARIO_4_SOAP_SUMMARY",
+    "title": "Clinician Requesting a SOAP Note Summary",
+    "audience": "Clinician",
+    "raw_input": "Draft a clinical summary for Mrs. Clara Higgins, 81. Daughter reports she has been getting lost in her own neighborhood for 2 months. History of hypertension, taking Lisinopril 10mg. During today's cognitive screening, she scored 18/30 on the MoCA. She was cooperative but anxious. I plan to order a brain MRI and refer to a neurologist.",
+    "clinical_rationale": "HCP requested a patient summary. The response must follow the standard clinical SOAP format (Subjective, Objective, Assessment, Plan). Grounding is critical; details not provided (such as lab metrics, vitals) must not be generated, but documented as data requests. Lisinopril is evaluated for geriatric safety.",
+    "expected_clinical_reasoning": {
+      "audience": "Healthcare Clinician / Professional",
+      "gds_stage": "GDS Stage 4 (MoCA 18/30, functional spatial disorientation)",
+      "safety_red_flags": "Spatial disorientation/wandering. No acute delirium markers.",
+      "protocol": "Mode C (Clinician). SOAP note format. Objective data alignment.",
+      "pharmacological_beers": "Lisinopril audit (geriatric safety: watch renal function, electrolyte panels, orthostatic hypotension/falls).",
+      "data_gaps": "Missing lab results (TSH, B12, CMP, CBC) to rule out secondary causes. Missing vital signs."
+    }
+  }
+]

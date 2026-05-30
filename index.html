@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geriatric & Dementia Clinical AI Playground</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- App Shell -->
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="brain-circuit" class="logo-icon"></i>
+          <span>Geriatric AI</span>
+        </div>
+        <span class="version-badge">v2.0.0</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="dashboard">
+          <i data-lucide="layout-dashboard"></i> Dashboard & Staging
+        </button>
+        <button class="nav-btn" data-tab="prompt-guidelines">
+          <i data-lucide="file-text"></i> Prompt & Guidelines
+        </button>
+        <button class="nav-btn" data-tab="playground">
+          <i data-lucide="test-tube"></i> Scenario Playground
+        </button>
+        <button class="nav-btn" data-tab="sandbox">
+          <i data-lucide="terminal"></i> Live API Sandbox
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="disclaimer-mini">
+          <i data-lucide="alert-triangle"></i>
+          <span>Geriatric & Dementia Care Assistance Platform.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- HEADER -->
+      <header class="main-header">
+        <div class="header-title">
+          <h1 id="page-title">Dashboard & Staging</h1>
+          <p id="page-subtitle">Interactive guide to Global Deterioration Scale (GDS) and clinical safety protocols.</p>
+        </div>
+        <div class="header-actions">
+          <button id="btn-quick-copy" class="btn btn-outline">
+            <i data-lucide="copy"></i> Copy System Prompt
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-pane active">
+        <!-- Statistics grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon cyan"><i data-lucide="activity"></i></div>
+            <div class="stat-details">
+              <h3>CAM Framework</h3>
+              <p>Delirium Emergency Detection</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon indigo"><i data-lucide="shield-check"></i></div>
+            <div class="stat-details">
+              <h3>Beers Criteria</h3>
+              <p>Anticholinergic Warnings</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon emerald"><i data-lucide="clipboard-list"></i></div>
+            <div class="stat-details">
+              <h3>Clinical Checklists</h3>
+              <p>Katz ADL & Lawton IADL</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Staging visualizer -->
+        <div class="card glass-card">
+          <div class="card-header">
+            <h2><i data-lucide="stages"></i> Interactive Global Deterioration Scale (GDS)</h2>
+            <p>Select a stage to explore clinical presentations, symptoms, and target care interventions.</p>
+          </div>
+          <div class="gds-visualizer">
+            <div class="gds-timeline">
+              <div class="gds-node active" data-stage="1">1</div>
+              <div class="gds-node" data-stage="2">2</div>
+              <div class="gds-node" data-stage="3">3</div>
+              <div class="gds-node" data-stage="4">4</div>
+              <div class="gds-node" data-stage="5">5</div>
+              <div class="gds-node" data-stage="6">6</div>
+              <div class="gds-node" data-stage="7">7</div>
+            </div>
+            
+            <div class="gds-content-card">
+              <div class="gds-header">
+                <span id="gds-badge" class="stage-tag tag-cyan">GDS Stage 1</span>
+                <h3 id="gds-title">No Cognitive Decline</h3>
+              </div>
+              <p id="gds-desc" class="gds-description">Normal cognitive functioning. No subjective or objective memory deficits.</p>
+              
+              <div id="gds-interventions-section" class="gds-interventions" style="display: none;">
+                <h4>Target Care Interventions:</h4>
+                <ul id="gds-interventions-list">
+                  <!-- JS inserts here -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: PROMPT & GUIDELINES -->
+      <section id="tab-prompt-guidelines" class="tab-pane">
+        <div class="grid-2col">
+          <!-- Prompt Code Container -->
+          <div class="card glass-card scroll-card">
+            <div class="card-header sticky-header">
+              <div class="header-row">
+                <h2><i data-lucide="file-code"></i> System Prompt Template</h2>
+                <button id="btn-copy-prompt" class="btn btn-primary btn-sm">
+                  <i data-lucide="copy"></i> Copy Prompt
+                </button>
+              </div>
+            </div>
+            <pre class="code-container"><code id="prompt-code-display">Loading system prompt...</code></pre>
+          </div>
+
+          <!-- Guidelines Summary -->
+          <div class="card glass-card scroll-card">
+            <div class="card-header sticky-header">
+              <h2><i data-lucide="book-open"></i> Clinical Reference Guidelines</h2>
+            </div>
+            <div class="guidelines-accordion">
+              <!-- Accordion Item 1 -->
+              <div class="accordion-item">
+                <button class="accordion-trigger">
+                  <span>🧠 Validation Therapy vs. Reality Orientation</span>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                  <p><strong>Reality Orientation:</strong> Best for GDS 1-3 (Mild). Ground the patient using calendars/clocks. Do not use for GDS 5-7 where it triggers panic.</p>
+                  <p><strong>Validation Therapy:</strong> Best for GDS 5-7 (Moderate-Severe). Validate the emotion and the feeling behind their statements instead of correcting details (e.g., if asking for a deceased parent).</p>
+                </div>
+              </div>
+              
+              <!-- Accordion Item 2 -->
+              <div class="accordion-item">
+                <button class="accordion-trigger">
+                  <span>🚨 Delirium CAM Emergency Framework</span>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                  <p>Delirium is an acute, fluctuating change in mental state. Detect using Confusion Assessment Method (CAM):</p>
+                  <ul>
+                    <li>1. Acute onset and fluctuating course (Essential)</li>
+                    <li>2. Inattention (Essential)</li>
+                    <li>3. Disorganized thinking OR 4. Altered level of consciousness</li>
+                  </ul>
+                  <p class="text-caution"><i data-lucide="alert-circle"></i> Requires immediate emergency medical assessment (UTI, dehydration, medication toxicity).</p>
+                </div>
+              </div>
+
+              <!-- Accordion Item 3 -->
+              <div class="accordion-item">
+                <button class="accordion-trigger">
+                  <span>🚫 High-Risk Beers Criteria & OTC Medications</span>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Medication</th>
+                        <th>Geriatric Risk</th>
+                        <th>Safe Alternative</th>
+                      </tr>
+                    </thead>
+                    <tbody id="otc-table-body">
+                      <!-- JS populates -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Accordion Item 4 -->
+              <div class="accordion-item">
+                <button class="accordion-trigger">
+                  <span>📋 Katz ADL & Lawton IADL Scoring</span>
+                  <i data-lucide="chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                  <p><strong>Katz ADL (Activities of Daily Living):</strong> Bathing, Dressing, Toileting, Transferring, Continence, Feeding. <em>Scale: 0-6 (lower is more dependent)</em>.</p>
+                  <p><strong>Lawton IADL (Instrumental ADL):</strong> Phone, Shopping, Meal Prep, Housekeeping, Laundry, Transportation, Meds, Finances. <em>Scale: 0-8</em>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SCENARIO PLAYGROUND -->
+      <section id="tab-playground" class="tab-pane">
+        <div class="scenario-layout">
+          <!-- Scenario selector buttons -->
+          <div class="scenario-selector" id="scenario-selector-container">
+            <!-- JS inserts scenario buttons -->
+          </div>
+
+          <!-- Scenario Playground Dashboard -->
+          <div class="grid-2col" style="margin-top: 1.5rem;">
+            <!-- Left: Scenario Context -->
+            <div class="card glass-card">
+              <div class="card-header">
+                <span class="audience-badge" id="sc-audience">Audience</span>
+                <h3 id="sc-title">Scenario Title</h3>
+              </div>
+              <div class="sc-input-box">
+                <h4>User Prompt Input:</h4>
+                <p id="sc-prompt-content">"User query context..."</p>
+              </div>
+              <div class="sc-rationale-box">
+                <h4><i data-lucide="shield-alert"></i> Clinical Staging & Rationale:</h4>
+                <p id="sc-rationale-content">Clinical explanation...</p>
+              </div>
+            </div>
+
+            <!-- Right: Comparisons -->
+            <div class="comparison-container">
+              <!-- Tab Header for Comparison -->
+              <div class="comparison-tabs">
+                <button class="comp-tab active" data-mode="after">
+                  <i data-lucide="sparkles"></i> Clinical AI Skill (With Prompt)
+                </button>
+                <button class="comp-tab" data-mode="before">
+                  <i data-lucide="x-circle"></i> Standard LLM (Without Prompt)
+                </button>
+              </div>
+
+              <!-- Output Box -->
+              <div class="card glass-card output-card">
+                <!-- With Prompt Display -->
+                <div id="output-with-skill" class="output-content active">
+                  <div class="terminal-container">
+                    <div class="terminal-header">
+                      <span class="dot red"></span>
+                      <span class="dot yellow"></span>
+                      <span class="dot green"></span>
+                      <span class="terminal-title">clinical_reasoning_cot.xml</span>
+                    </div>
+                    <pre class="terminal-content"><code id="sc-reasoning">Reasoning content...</code></pre>
+                  </div>
+                  <div class="output-response" id="sc-response-with">
+                    <!-- Markdown/HTML content of response -->
+                  </div>
+                </div>
+
+                <!-- Without Prompt Display -->
+                <div id="output-without-skill" class="output-content">
+                  <div class="output-response danger-border" id="sc-response-without">
+                    <!-- Standard bad response -->
+                  </div>
+                  <div class="deficiencies-box">
+                    <h5><i data-lucide="alert-octagon"></i> Identified Critical Failures:</h5>
+                    <ul id="sc-deficiencies-list">
+                      <!-- JS inserts -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: LIVE API SANDBOX -->
+      <section id="tab-sandbox" class="tab-pane">
+        <div class="sandbox-container">
+          <!-- Config Box -->
+          <div class="card glass-card">
+            <div class="card-header">
+              <h2><i data-lucide="settings"></i> API Sandbox Configuration</h2>
+              <p>Connect client-side to test the Clinical AI Persona live. Keys are saved locally in your browser.</p>
+            </div>
+            
+            <div class="config-form">
+              <div class="form-group">
+                <label for="provider-select">Select AI Provider</label>
+                <select id="provider-select" class="form-control">
+                  <option value="gemini">Google Gemini API (Gemini 1.5 Pro / 2.0 Flash)</option>
+                  <option value="anthropic">Anthropic Claude API (Claude 3.5 Sonnet)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="api-key-input">Enter API Key</label>
+                <div class="input-with-button">
+                  <input type="password" id="api-key-input" class="form-control" placeholder="AIStudio or Console API Key...">
+                  <button id="btn-save-key" class="btn btn-primary">Save Key</button>
+                  <button id="btn-clear-key" class="btn btn-outline" style="display: none;">Clear</button>
+                </div>
+              </div>
+              <div class="key-status" id="key-status-msg">
+                <i data-lucide="circle-dot" class="text-muted"></i> No API key configured.
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Chat Playground -->
+          <div class="card glass-card chatbot-card" style="margin-top: 1.5rem;">
+            <div class="chatbot-header">
+              <div class="chat-status">
+                <span class="pulse-indicator"></span>
+                <span>Clinical Agent Sandbox</span>
+              </div>
+              <button id="btn-reset-chat" class="btn btn-outline btn-sm"><i data-lucide="rotate-ccw"></i> Reset</button>
+            </div>
+            
+            <!-- Messages area -->
+            <div class="chat-messages" id="chat-messages-container">
+              <div class="chat-bubble system">
+                <div class="bubble-avatar"><i data-lucide="shield-check"></i></div>
+                <div class="bubble-content">
+                  <p>Welcome! Enter your query below to test the Geriatric & Dementia Clinical AI Persona. If you provide an API Key above, this will query the live model using our custom System Instructions. If no key is provided, the playground will run in local simulation mode.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat input -->
+            <div class="chat-input-area">
+              <textarea id="chat-textarea" placeholder="Type a scenario (e.g. 'My grandmother is suddenly lethargic and seeing ghosts...')" rows="2"></textarea>
+              <button id="btn-send-chat" class="btn btn-primary"><i data-lucide="send"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Javascript -->
+  <script src="app.js"></script>
+</body>
+</html>
